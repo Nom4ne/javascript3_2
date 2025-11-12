@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dane stacji NOAA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Dane stacji klimatycznych NOAA</h1>
+  <p>Źródło: <a href="https://www.ncdc.noaa.gov/cdo-web/webservices/v2" target="_blank">NOAA API</a></p>
+  <p id="loader" class="loader">Ładowanie danych...</p>
+
+  <table id="stationsTable">
+    <thead>
+      <tr>
+        <th>Station ID</th>
+        <th>Name</th>
+        <th>Latitude</th>
+        <th>Longitude</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
