@@ -1,16 +1,28 @@
 const token = "aOGADuDpYoFeSPOCmtsvAFmQWmkbucPI";
-const url = "https://corsproxy.io/https://www.ncei.noaa.gov/cdo-web/api/v2/stations";
 
-async function fetchStations() {
+
+const datasetid = "GSOM";          
+const locationid = "FIPS:37";       
+const datacategoryid = "TEMP";      
+const limit = 20;
+
+
+const params = new URLSearchParams({
+  locationid,
+  datacategoryid,
+  limit
+});
+
+const url = `https://corsproxy.io/https://www.ncei.noaa.gov/cdo-web/api/v2/datasets/${datasetid}?${params.toString()}`;
+
+async function fetchData() {
   const loader = document.getElementById("loader");
-  const tbody = document.querySelector("#stationsTable tbody");
+  const tbody = document.querySelector("#resultsTable tbody");
 
   try {
     const response = await fetch(url, {
       method: "GET",
-      headers: {
-        token: token
-      }
+      headers: { token }
     });
 
     if (!response.ok) {
@@ -18,23 +30,23 @@ async function fetchStations() {
     }
 
     const data = await response.json();
-    const stations = data.results || [];
-
     loader.textContent = "";
 
-    stations.forEach(station => {
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td>${station.id || ""}</td>
-        <td>${station.name || ""}</td>
-        <td>${station.latitude || ""}</td>
-        <td>${station.longitude || ""}</td>
-      `;
-      tbody.appendChild(row);
-    });
+   
+    const ds = data;
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${ds.id || ""}</td>
+      <td>${ds.name || ""}</td>
+      <td>${ds.mindate || ""}</td>
+      <td>${ds.maxdate || ""}</td>
+      <td>${ds.datacoverage || ""}</td>
+    `;
+    tbody.appendChild(row);
+
   } catch (error) {
     loader.textContent = "Błąd: " + error.message;
   }
 }
 
-fetchStations();
+fetchData();

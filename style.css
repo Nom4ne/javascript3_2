@@ -8,6 +8,32 @@ h1 {
   margin-bottom: 10px;
 }
 
+.filters {
+  background: #fff;
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+.filters label {
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+button {
+  background: #007acc;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #005fa3;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -17,19 +43,14 @@ table {
 th, td {
   padding: 8px 12px;
   border: 1px solid #ccc;
-  text-align: left;
 }
 
 th {
   background: #e3e3e3;
 }
 
-tr:nth-child(even) {
-  background: #f9f9f9;
-}
-
 .loader {
   font-weight: bold;
   color: #333;
-  margin-bottom: 10px;
+  margin: 10px 0;
 }
