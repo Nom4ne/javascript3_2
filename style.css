@@ -1,0 +1,35 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th, td {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+th {
+  background: #e3e3e3;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.loader {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
