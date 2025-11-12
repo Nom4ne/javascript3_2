@@ -8,26 +8,36 @@ h1 {
   margin-bottom: 10px;
 }
 
-.filters {
+form {
   background: #fff;
   padding: 10px;
   border: 1px solid #ccc;
   margin-bottom: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.filters label {
-  display: inline-block;
-  margin-right: 10px;
-  margin-bottom: 5px;
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+input {
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
 }
 
 button {
   background: #007acc;
   color: white;
   border: none;
-  padding: 6px 10px;
-  cursor: pointer;
+  padding: 6px 12px;
   border-radius: 4px;
+  cursor: pointer;
+  align-self: flex-end;
 }
 
 button:hover {
@@ -43,10 +53,15 @@ table {
 th, td {
   padding: 8px 12px;
   border: 1px solid #ccc;
+  text-align: left;
 }
 
 th {
   background: #e3e3e3;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
 }
 
 .loader {

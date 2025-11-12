@@ -3,23 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dane NOAA — datasets/{id}</title>
+  <title>Dane klimatyczne NOAA — endpoint /data</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Dane NOAA — Dataset GSOM</h1>
+  <h1>Dane klimatyczne NOAA — endpoint /data</h1>
   <p>Źródło: <a href="https://www.ncdc.noaa.gov/cdo-web/webservices/v2" target="_blank">NOAA API</a></p>
 
-  <p id="loader" class="loader">Ładowanie danych...</p>
+  <form id="queryForm">
+    <label>Dataset ID: <input type="text" id="datasetid" value="GHCND" required></label>
+    <label>Location ID: <input type="text" id="locationid" value="ZIP:28801" required></label>
+    <label>Data początkowa: <input type="date" id="startdate" value="2010-05-01" required></label>
+    <label>Data końcowa: <input type="date" id="enddate" value="2010-05-01" required></label>
+    <label>Limit: <input type="number" id="limit" value="25" min="1" max="1000"></label>
+    <button type="submit">Pobierz dane</button>
+  </form>
+
+  <p id="loader" class="loader"></p>
 
   <table id="resultsTable">
     <thead>
       <tr>
-        <th>ID</th>
-        <th>Nazwa</th>
-        <th>Data początkowa</th>
-        <th>Data końcowa</th>
-        <th>Pokrycie danych</th>
+        <th>Data</th>
+        <th>Stacja</th>
+        <th>Typ danych</th>
+        <th>Wartość</th>
       </tr>
     </thead>
     <tbody></tbody>
